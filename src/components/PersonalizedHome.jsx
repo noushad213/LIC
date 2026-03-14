@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import PlanDetailsModal from './PlanDetailsModal';
 
-const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick }) => {
+const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick, notify, translations }) => {
+    const t = translations?.personalizedHome || {};
+
+
     const [selectedPlan, setSelectedPlan] = useState(null);
 
     // Mock recommendations based on goal
@@ -32,7 +35,7 @@ const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick }) => {
 
     const handleBuyPlan = (plan) => {
         if (isLoggedIn) {
-            alert(`Redirecting to payment gateway for ${plan.title}. Premium: ₹2,621/mo`);
+            notify(`Redirecting to payment gateway for ${plan.title}. Premium: ₹2,621/mo`, 'success');
             setSelectedPlan(null);
         } else {
             setSelectedPlan(null);
@@ -40,17 +43,19 @@ const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick }) => {
         }
     };
 
+
     return (
         <section className="personalized-home">
             <div className="container">
                 <div className="welcome-banner">
                     <div className="banner-text">
-                        <span className="user-badge">Profile: {userData.goal} Focused</span>
-                        <h2>Welcome back! Here is your personalized LIC dashboard.</h2>
-                        <p>Based on your priority for <strong>{userData.priority}</strong>, we have curated these top 3 plans for you.</p>
+                        <span className="user-badge">{t.profile} {userData.goal} {t.focused}</span>
+                        <h2>{t.welcome}</h2>
+                        <p>{t.basedOn} <strong>{userData.priority}</strong>, {t.curated}</p>
                     </div>
-                    <button onClick={onReset} className="btn-reset">Change Goals &larr;</button>
+                    <button onClick={onReset} className="btn-reset">{t.changeGoals} &larr;</button>
                 </div>
+
 
                 <div className="recommendations-grid">
                     {currentPlans.map((plan, idx) => (
@@ -60,11 +65,11 @@ const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick }) => {
                             <p>{plan.desc}</p>
                             <div className="plan-stats">
                                 <div className="stat">
-                                    <span className="s-label">Likely Maturity</span>
+                                    <span className="s-label">{t.maturity}</span>
                                     <span className="s-val">₹ 15 - 25 Lakhs</span>
                                 </div>
                                 <div className="stat">
-                                    <span className="s-label">Monthly Premium</span>
+                                    <span className="s-label">{t.premium}</span>
                                     <span className="s-val">₹ 2,499 /mo</span>
                                 </div>
                             </div>
@@ -73,8 +78,9 @@ const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick }) => {
                                 style={{ padding: '0.6rem 1.5rem', fontSize: '0.9rem', width: '100%' }}
                                 onClick={() => setSelectedPlan(plan)}
                             >
-                                View Plan Details
+                                {t.viewDetails}
                             </button>
+
                         </div>
                     ))}
                 </div>
@@ -83,20 +89,22 @@ const PersonalizedHome = ({ userData, onReset, isLoggedIn, onLoginClick }) => {
                     <div className="tool-card">
                         <div className="tool-icon">🧮</div>
                         <div className="tool-content">
-                            <h4>{userData.goal} Calculator</h4>
-                            <p>Estimate exactly how much you need to save to reach your {userData.goal} target.</p>
-                            <a href="#" className="tool-link">Calculate Now &rarr;</a>
+                            <h4>{userData.goal} {t.calculatorTitle}</h4>
+                            <p>{t.calculatorDesc}</p>
+                            <button className="btn-text-link" onClick={() => notify('The Calculator feature is coming soon!', 'coming-soon')}>{t.calculateNow} &rarr;</button>
                         </div>
                     </div>
                     <div className="tool-card">
                         <div className="tool-icon">🗺️</div>
                         <div className="tool-content">
-                            <h4>Policy Roadmap</h4>
-                            <p>See how your {userData.goal} plan will safeguard your family over the next 20 years.</p>
-                            <a href="#" className="tool-link">View Roadmap &rarr;</a>
+                            <h4>{t.roadmapTitle}</h4>
+                            <p>{t.roadmapDesc}</p>
+                            <button className="btn-text-link" onClick={() => notify('The Policy Roadmap feature is coming soon!', 'coming-soon')}>{t.viewRoadmap} &rarr;</button>
                         </div>
                     </div>
                 </div>
+
+
             </div>
 
             {selectedPlan && (

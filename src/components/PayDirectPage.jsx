@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-const PayDirectPage = ({ onBack }) => {
+const PayDirectPage = ({ onBack, notify }) => {
+
     const [step, setStep] = useState(1); // 1: Info, 2: Payment, 3: Success
     const [formData, setFormData] = useState({
         policyNumber: '',
@@ -177,8 +178,9 @@ const PayDirectPage = ({ onBack }) => {
                     <div className="help-box-dash">
                         <h5>Payment Stuck?</h5>
                         <p>If your payment was deducted but no receipt generated, please wait 24 hours or contact support.</p>
-                        <button className="btn-text-link">Contact Support &rarr;</button>
+                        <button className="btn-text-link" onClick={() => notify('Connecting to Live Support...', 'info')}>Contact Support &rarr;</button>
                     </div>
+
                 </aside>
             </div>
         </div>

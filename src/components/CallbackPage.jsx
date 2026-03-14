@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-const CallbackPage = ({ onBack }) => {
+const CallbackPage = ({ onBack, notify }) => {
+
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
@@ -155,8 +156,9 @@ const CallbackPage = ({ onBack }) => {
 
                     <div className="app-promo-dash mini">
                         <p>Prefer to chat? Use our <strong>Interactive Assistant</strong> on the app.</p>
-                        <button className="btn btn--slim btn--white-outline">Open App</button>
+                        <button className="btn btn--slim btn--white-outline" onClick={() => notify('Opening App Store...', 'info')}>Open App</button>
                     </div>
+
                 </aside>
             </div>
         </div>

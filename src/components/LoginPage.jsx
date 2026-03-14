@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 
 const LoginPage = ({ onLogin, onCancel, translations, onSwitchToSignup }) => {
+    const t = translations?.auth || {};
     const [username, setUsername] = useState('');
+
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
@@ -25,43 +27,48 @@ const LoginPage = ({ onLogin, onCancel, translations, onSwitchToSignup }) => {
                 <button className="login-close" onClick={onCancel}>&times;</button>
                 <div className="login-header">
                     <img src="/logo.svg" alt="LIC Logo" className="login-logo" />
-                    <h2>Welcome Back</h2>
-                    <p>Securely access your LIC digital account</p>
+                    <h2>{t.loginTitle}</h2>
+                    <p>{t.loginSubtitle}</p>
                 </div>
+
 
                 <form onSubmit={handleSubmit} className="login-form">
                     {error && <div className="login-error">{error}</div>}
                     
                     <div className="form-group">
-                        <label>Username</label>
+                        <label>{t.username}</label>
                         <input 
                             type="text" 
                             value={username} 
                             onChange={(e) => setUsername(e.target.value)}
-                            placeholder="Enter your username"
+                            placeholder={t.userPlaceholder}
                             required 
                         />
                     </div>
 
+
                     <div className="form-group">
-                        <label>Password</label>
+                        <label>{t.password}</label>
                         <input 
                             type="password" 
                             value={password} 
                             onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Enter your password"
+                            placeholder={t.passPlaceholder}
                             required 
                         />
                     </div>
 
+
                     <div className="form-actions">
-                        <button type="submit" className="btn btn--hero" style={{ width: '100%' }}>Login</button>
+                        <button type="submit" className="btn btn--hero" style={{ width: '100%' }}>{t.loginBtn}</button>
                     </div>
 
+
                     <div className="login-footer">
-                        <a href="#">Forgot password?</a>
-                        <span>Don't have an account? <button onClick={onSwitchToSignup} className="btn-text-link" style={{ fontSize: '0.85rem' }}>Register Now</button></span>
+                        <a href="#">{t.forgotPass}</a>
+                        <span>{t.noAccount} <button onClick={onSwitchToSignup} className="btn-text-link" style={{ fontSize: '0.85rem' }}>{t.registerNow}</button></span>
                     </div>
+
                 </form>
             </div>
         </div>

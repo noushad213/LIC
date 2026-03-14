@@ -1,6 +1,7 @@
 import React from 'react';
 
-const Footer = ({ translations }) => {
+const Footer = ({ translations, notify }) => {
+
     return (
         <footer className="main-footer">
             <div className="container footer-grid">
@@ -11,28 +12,40 @@ const Footer = ({ translations }) => {
                 <div className="footer-links">
                     <h4>{translations.links.products}</h4>
                     <ul>
-                        <li><a href="#">Life Insurance</a></li>
-                        <li><a href="#">Group Business</a></li>
-                        <li><a href="#">NRI Plans</a></li>
-                        <li><a href="#">NPS</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Life Insurance</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Group Business</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+NRI Plans</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+NPS</a></li>
                     </ul>
                 </div>
                 <div className="footer-links">
                     <h4>{translations.links.services}</h4>
                     <ul>
-                        <li><a href="#">Direct Pay</a></li>
-                        <li><a href="#">Claims Status</a></li>
-                        <li><a href="#">Policy Status</a></li>
-                        <li><a href="#">Download Forms</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Direct Pay</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Claims Status</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Policy Status</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Download Forms</a></li>
                     </ul>
                 </div>
                 <div className="footer-links">
                     <h4>{translations.links.corporate}</h4>
                     <ul>
-                        <li><a href="#">Company History</a></li>
-                        <li><a href="#">Investor Relations</a></li>
-                        <li><a href="#">RTI & Disclosures</a></li>
-                        <li><a href="#">Careers</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Company History</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Investor Relations</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+RTI & Disclosures</a></li>
+                        <li><a href="#" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Careers</a></li>
                     </ul>
                 </div>
             </div>

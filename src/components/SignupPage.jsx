@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 
-const SignupPage = ({ onSignup, onCancel, onSwitchToLogin }) => {
+const SignupPage = ({ onSignup, onCancel, onSwitchToLogin, translations }) => {
+    const t = translations?.auth || {};
     const [formData, setFormData] = useState({
+
         fullName: '',
         email: '',
         mobile: '',
@@ -31,15 +33,16 @@ const SignupPage = ({ onSignup, onCancel, onSwitchToLogin }) => {
                 <button className="login-close" onClick={onCancel}>&times;</button>
                 <div className="login-header">
                     <img src="/logo.svg" alt="LIC Logo" className="login-logo" />
-                    <h2>Create Account</h2>
-                    <p>Join millions of families secured by LIC digital</p>
+                    <h2>{t.signupTitle}</h2>
+                    <p>{t.signupSubtitle}</p>
                 </div>
+
 
                 <form onSubmit={handleSubmit} className="login-form">
                     {error && <div className="login-error">{error}</div>}
                     
                     <div className="form-group">
-                        <label>Full Name</label>
+                        <label>{t.fullName}</label>
                         <input 
                             type="text" 
                             value={formData.fullName} 
@@ -49,9 +52,10 @@ const SignupPage = ({ onSignup, onCancel, onSwitchToLogin }) => {
                         />
                     </div>
 
+
                     <div className="form-row">
                         <div className="form-group">
-                            <label>Email Address</label>
+                            <label>{t.email}</label>
                             <input 
                                 type="email" 
                                 value={formData.email} 
@@ -62,8 +66,10 @@ const SignupPage = ({ onSignup, onCancel, onSwitchToLogin }) => {
                         </div>
                     </div>
 
+
                     <div className="form-group">
-                        <label>Mobile Number</label>
+                        <label>{t.mobile}</label>
+
                         <div className="mobile-input-wrapper">
                             <span className="country-code">+91</span>
                             <input 
@@ -78,17 +84,18 @@ const SignupPage = ({ onSignup, onCancel, onSwitchToLogin }) => {
 
                     <div className="form-password-row">
                         <div className="form-group">
-                            <label>Password</label>
+                            <label>{t.password}</label>
                             <input 
                                 type="password" 
                                 value={formData.password} 
                                 onChange={(e) => setFormData({...formData, password: e.target.value})}
-                                placeholder="••••••••"
+                                placeholder={t.passwordPlaceholder || "••••••••"}
                                 required 
                             />
                         </div>
                         <div className="form-group">
-                            <label>Confirm</label>
+                            <label>{t.confirm}</label>
+
                             <input 
                                 type="password" 
                                 value={formData.confirmPassword} 
@@ -100,12 +107,14 @@ const SignupPage = ({ onSignup, onCancel, onSwitchToLogin }) => {
                     </div>
 
                     <div className="form-actions" style={{ marginTop: '1rem' }}>
-                        <button type="submit" className="btn btn--hero" style={{ width: '100%' }}>Create My Account</button>
+                        <button type="submit" className="btn btn--hero" style={{ width: '100%' }}>{t.createBtn}</button>
                     </div>
 
+
                     <div className="login-footer">
-                        <span>Already have an account? <span onClick={onSwitchToLogin} className="text-link">Login Now</span></span>
+                        <span>{t.hasAccount} <span onClick={onSwitchToLogin} className="text-link">{t.loginNow}</span></span>
                     </div>
+
                 </form>
             </div>
         </div>

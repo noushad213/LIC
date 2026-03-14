@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 
-const Onboarding = ({ onFinish, onClose }) => {
+const Onboarding = ({ onFinish, onClose, translations }) => {
+    const t = translations?.onboarding || {};
+
     const [step, setStep] = useState(1);
     const [data, setData] = useState({
         goal: null,
@@ -38,9 +40,10 @@ const Onboarding = ({ onFinish, onClose }) => {
                             alignItems: 'center',
                             gap: '0.5rem'
                         }}>
-                            ← Back
+                            ← {t.back}
                         </button>
                     ) : <div />}
+
                     <button className="onboarding-close" onClick={onClose} aria-label="Close" style={{
                         background: '#f1f5f9',
                         border: 'none',
@@ -67,40 +70,41 @@ const Onboarding = ({ onFinish, onClose }) => {
                 <div className="onboarding-card">
                     {step === 1 && (
                         <>
-                            <h2>What's your primary life goal?</h2>
-                            <p>We'll personalize your experience based on what matters most.</p>
+                            <h2>{t.title1}</h2>
+                            <p>{t.subtitle1}</p>
                             <div className="onboarding-options">
                                 <button className="onboarding-opt-btn" onClick={() => handleSelectGoal('Protection')}>
                                     <span className="opt-icon">🛡️</span>
-                                    <span className="opt-label">Family Protection</span>
+                                    <span className="opt-label">{t.protect}</span>
                                 </button>
                                 <button className="onboarding-opt-btn" onClick={() => handleSelectGoal('Retirement')}>
                                     <span className="opt-icon">🌅</span>
-                                    <span className="opt-label">Peaceful Retirement</span>
+                                    <span className="opt-label">{t.retirement}</span>
                                 </button>
                                 <button className="onboarding-opt-btn" onClick={() => handleSelectGoal('Education')}>
                                     <span className="opt-icon">🎓</span>
-                                    <span className="opt-label">Child's Future</span>
+                                    <span className="opt-label">{t.education}</span>
                                 </button>
                                 <button className="onboarding-opt-btn" onClick={() => handleSelectGoal('Wealth')}>
                                     <span className="opt-icon">💰</span>
-                                    <span className="opt-label">Wealth Creation</span>
+                                    <span className="opt-label">{t.wealth}</span>
                                 </button>
                             </div>
                         </>
+
                     )}
 
                     {step === 2 && (
                         <>
-                            <h2>Great. How old are you?</h2>
-                            <p>Age helps us calculate the most accurate benefits for you.</p>
+                            <h2>{t.title2}</h2>
+                            <p>{t.subtitle2}</p>
                             <div style={{ marginTop: '2rem' }}>
                                 <input 
                                     type="number" 
                                     className="onboarding-input"
                                     value={data.age}
                                     onChange={(e) => setData({...data, age: e.target.value})}
-                                    placeholder="Enter age"
+                                    placeholder={t.agePlaceholder}
                                     style={{
                                         fontSize: '1.5rem',
                                         padding: '1rem',
@@ -120,27 +124,29 @@ const Onboarding = ({ onFinish, onClose }) => {
                                     onClick={nextStep}
                                     disabled={!data.age}
                                 >
-                                    Continue
+                                    {t.continue}
                                 </button>
                             </div>
                         </>
+
                     )}
 
                     {step === 3 && (
                         <>
-                            <h2>Finally, what's your priority?</h2>
-                            <p>Select what you value most in an insurance plan.</p>
+                            <h2>{t.title3}</h2>
+                            <p>{t.subtitle3}</p>
                             <div className="onboarding-options">
                                 <button className="onboarding-opt-btn" onClick={() => handleSelectPriority('Returns')}>
                                     <span className="opt-icon">📈</span>
-                                    <span className="opt-label">High Returns</span>
+                                    <span className="opt-label">{t.returns}</span>
                                 </button>
                                 <button className="onboarding-opt-btn" onClick={() => handleSelectPriority('Security')}>
                                     <span className="opt-icon">🔒</span>
-                                    <span className="opt-label">Max Security</span>
+                                    <span className="opt-label">{t.security}</span>
                                 </button>
                             </div>
                         </>
+
                     )}
                 </div>
             </div>

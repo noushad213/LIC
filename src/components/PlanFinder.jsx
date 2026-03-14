@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import PlanDetailsModal from './PlanDetailsModal';
 
-const PlanFinder = ({ translations, onLoginClick, isLoggedIn, onRecommendationClick }) => {
+const PlanFinder = ({ translations, onLoginClick, isLoggedIn, onRecommendationClick, notify }) => {
+
     const [step, setStep] = useState(1);
     const [showResult, setShowResult] = useState(false);
     const [selectedPlan, setSelectedPlan] = useState(null);
@@ -20,8 +21,9 @@ const PlanFinder = ({ translations, onLoginClick, isLoggedIn, onRecommendationCl
         if (data.age && data.age > 0) {
             setStep(3);
         } else {
-            alert('Please enter a valid age');
+            notify('Please enter a valid age', 'warning');
         }
+
     };
 
     const handleBack = () => {
@@ -39,11 +41,12 @@ const PlanFinder = ({ translations, onLoginClick, isLoggedIn, onRecommendationCl
 
     const handleGetRecommendation = () => {
         if (!data.budget) {
-            alert('Please select a budget');
+            notify('Please select a budget', 'warning');
             return;
         }
         setShowResult(true);
     };
+
 
     const recommendedPlans = [
         { 
@@ -130,12 +133,13 @@ const PlanFinder = ({ translations, onLoginClick, isLoggedIn, onRecommendationCl
                                             {translations.goals.map((g, idx) => (
                                                 <button 
                                                     key={idx}
-                                                    className={`goal-btn ${data.goal === g ? 'selected' : ''}`} 
-                                                    onClick={() => handleGoalSelect(g)}
+                                                    className={`goal-btn ${data.goal === g.value ? 'selected' : ''}`} 
+                                                    onClick={() => handleGoalSelect(g.value)}
                                                 >
-                                                    {g}
+                                                    {g.label}
                                                 </button>
                                             ))}
+
                                         </div>
                                     </div>
                                 )}
@@ -182,12 +186,13 @@ const PlanFinder = ({ translations, onLoginClick, isLoggedIn, onRecommendationCl
                     onClose={() => setSelectedPlan(null)} 
                     onBuy={(plan) => {
                         if (isLoggedIn) {
-                            alert(`Redirecting to buy ${plan.title}`);
+                            notify(`Redirecting to buy ${plan.title}...`, 'success');
                         } else {
                             setSelectedPlan(null);
                             onLoginClick();
                         }
                     }}
+
                 />
             )}
         </section>

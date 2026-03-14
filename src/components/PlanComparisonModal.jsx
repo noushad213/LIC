@@ -1,6 +1,7 @@
 import React from 'react';
 
-const PlanComparisonModal = ({ plans, onClose }) => {
+const PlanComparisonModal = ({ plans, onClose, notify }) => {
+
     if (!plans || plans.length < 2) return null;
 
     const plan1 = plans[0];
@@ -75,12 +76,13 @@ const PlanComparisonModal = ({ plans, onClose }) => {
 
                     <div className="comparison-actions">
                         <div className="comp-action">
-                            <button className="btn btn--primary" onClick={() => alert(`Proceeding with ${plan1.title}`)}>Select {plan1.title}</button>
+                            <button className="btn btn--primary" onClick={() => notify(`Proceeding with ${plan1.title}...`, 'success')}>Select {plan1.title}</button>
                         </div>
                         <div className="comp-action">
-                            <button className="btn btn--primary" onClick={() => alert(`Proceeding with ${plan2.title}`)}>Select {plan2.title}</button>
+                            <button className="btn btn--primary" onClick={() => notify(`Proceeding with ${plan2.title}...`, 'success')}>Select {plan2.title}</button>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>

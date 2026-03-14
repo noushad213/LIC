@@ -23,8 +23,9 @@ const FeaturesGrid = ({ onStart, translations }) => {
                 </div>
 
                 <div style={{marginTop: '4rem'}}>
-                    <button onClick={onStart} className="btn btn--hero" style={{padding: '0.8rem 2rem', fontSize: '1rem'}}>{translations.btn}</button>
+                    <button onClick={onStart} className="btn btn--hero">{translations.btn}</button>
                 </div>
+
             </div>
         </section>
     );

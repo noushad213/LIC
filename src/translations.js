@@ -7,8 +7,14 @@ export const translations = {
             contact: "Contact Us",
             payPremium: "Pay Premium",
             login: "Login",
+            nri: "NRI Services",
+            investors: "Investor Relations",
+            nps: "NPS",
+            more: "More",
             searchPlaceholder: "Search Plans..."
         },
+
+
         hero: {
             trusted: "India's Most Trusted Insurer",
             title: "Protect your family in minutes",
@@ -64,7 +70,12 @@ export const translations = {
             desc: "Answer 3 quick questions to get a personalized recommendation.",
             prev: "Previous Question",
             q1: "1. What is your primary goal?",
-            goals: ["Family Protection", "Retirement Planning", "Child's Education", "Wealth Creation"],
+            goals: [
+                { label: "Family Protection", value: "Protection" },
+                { label: "Retirement Planning", value: "Retirement" },
+                { label: "Child's Education", value: "Education" },
+                { label: "Wealth Creation", value: "Wealth" }
+            ],
             q2: "2. How old are you?",
             agePlaceholder: "Enter your age",
             next: "Next Step",
@@ -75,8 +86,134 @@ export const translations = {
             title: "Lock in your best price today",
             desc: "Don't wait. Protect your family's dreams with the trust of LIC. Start your digital journey now.",
             btn: "Get Protected Now"
+        },
+        personalizedHome: {
+            profile: "Profile:",
+            focused: "Focused",
+            welcome: "Welcome back! Here is your personalized LIC dashboard.",
+            basedOn: "Based on your priority for",
+            curated: "we have curated these top 3 plans for you.",
+            changeGoals: "Change Goals",
+            maturity: "Likely Maturity",
+            premium: "Monthly Premium",
+            viewDetails: "View Plan Details",
+            calculatorTitle: "Calculator",
+            calculatorDesc: "Estimate exactly how much you need to save to reach your target.",
+            roadmapTitle: "Policy Roadmap",
+            roadmapDesc: "See how your plan will safeguard your family over the next 20 years.",
+            calculateNow: "Calculate Now",
+            viewRoadmap: "View Roadmap"
+        },
+        dashboard: {
+            welcome: "Hi",
+            activePolicies: "Active Policies",
+            totalPremium: "Total Monthly Premium",
+            nextDue: "Next Due Date",
+            statements: "View Statements",
+            policyDetails: "Policy Details",
+            policyId: "Policy ID",
+            status: "Status",
+            sumAssured: "Sum Assured",
+            dueDate: "Due Date",
+            active: "Active",
+            payNow: "Pay Now",
+            recommendations: "Recommended for You",
+            quickServices: "Quick Services",
+            premiumCalendar: "Premium Calendar",
+            loanFacility: "Loan Facility",
+            editProfile: "Edit Profile",
+            helpCenter: "Help Center"
+        },
+        allPlans: {
+            heroTitle: "LIC Insurance Plans",
+            heroSubtitle: "Comprehensive protection for everything that matters",
+            searchGoalLabel: "I want to",
+            searchProfileLabel: "I am",
+            continueBtn: "Continue",
+            buyOnline: "Buy Online",
+            viewDetails: "View Details",
+            comparePlans: "Compare Plans",
+            compareActive: "Selected",
+            compareNow: "Compare Now",
+            cancel: "Cancel",
+            backToOverview: "Back to Overview",
+            recommendedTitle: "Recommended Plans for You",
+            basedOn: "Based on your interest in",
+            categories: {
+                protect: "Protect my Family",
+                wealth: "Wealth Creation",
+                children: "Children's Future Planning",
+                retirement: "Retirement Planning"
+            },
+            goals: {
+                protect: "Protect my family",
+                wealth: "Create wealth",
+                children: "Plans for Children's future",
+                retirement: "Plan for my retirement"
+            },
+            profiles: {
+                prospective: "Prospective Policy Holder",
+                existing: "Existing Policy Holder",
+                nri: "An NRI",
+                agent: "An agent",
+                employee: "Employee",
+                retired: "Retired employee"
+            },
+            tools: {
+                title: "How much you need?",
+                subtitle: "Calculate your premium and coverage",
+                coverage: {
+                    title: "Coverage Calculator",
+                    desc: "Calculate coverage needed for your family.",
+                    btn: "Estimate Coverage"
+                },
+                premium: {
+                    title: "Premium Calculator",
+                    desc: "Calculate premium for your chosen plan.",
+                    btn: "Calculate Premium"
+                }
+            }
+        },
+        onboarding: {
+            title1: "What's your primary life goal?",
+            subtitle1: "We'll personalize your experience based on what matters most.",
+            protect: "Family Protection",
+            retirement: "Peaceful Retirement",
+            education: "Child's Future",
+            wealth: "Wealth Creation",
+            title2: "Great. How old are you?",
+            subtitle2: "Age helps us calculate the most accurate benefits for you.",
+            agePlaceholder: "Enter age",
+            continue: "Continue",
+            title3: "Finally, what's your priority?",
+            subtitle3: "Select what you value most in an insurance plan.",
+            returns: "High Returns",
+            security: "Max Security",
+            back: "Back"
+        },
+        auth: {
+            loginTitle: "Welcome Back",
+            loginSubtitle: "Securely access your LIC digital account",
+            username: "Username",
+            userPlaceholder: "Enter your username",
+            password: "Password",
+            passPlaceholder: "Enter your password",
+            loginBtn: "Login",
+            forgotPass: "Forgot password?",
+            noAccount: "Don't have an account?",
+            registerNow: "Register Now",
+            signupTitle: "Create Account",
+            signupSubtitle: "Join millions of families secured by LIC digital",
+            fullName: "Full Name",
+            email: "Email Address",
+            mobile: "Mobile Number",
+            confirm: "Confirm",
+            createBtn: "Create My Account",
+            hasAccount: "Already have an account?",
+            loginNow: "Login Now"
         }
     },
+
     HI: {
         nav: {
             products: "उत्पाद",
@@ -85,8 +222,14 @@ export const translations = {
             contact: "हमसे संपर्क करें",
             payPremium: "प्रीमियम भरें",
             login: "लॉगिन",
+            nri: "एनआरआई सेवाएं",
+            investors: "निवेशक संबंध",
+            nps: "एनपीएस",
+            more: "अधिक",
             searchPlaceholder: "योजनाएं खोजें..."
         },
+
+
         hero: {
             trusted: "भारत का सबसे भरोसेमंद बीमाकर्ता",
             title: "मिनटों में अपने परिवार को सुरक्षित करें",
@@ -142,7 +285,12 @@ export const translations = {
             desc: "व्यक्तिगत अनुशंसा प्राप्त करने के लिए 3 त्वरित प्रश्नों के उत्तर दें।",
             prev: "पिछला प्रश्न",
             q1: "1. आपका प्राथमिक लक्ष्य क्या है?",
-            goals: ["परिवार की सुरक्षा", "सेवानिवृत्ति योजना", "बच्चे की शिक्षा", "धन सृजन"],
+            goals: [
+                { label: "परिवार की सुरक्षा", value: "Protection" },
+                { label: "सेवानिवृत्ति योजना", value: "Retirement" },
+                { label: "बच्चे की शिक्षा", value: "Education" },
+                { label: "धन सृजन", value: "Wealth" }
+            ],
             q2: "2. आपकी उम्र क्या है?",
             agePlaceholder: "अपनी उम्र दर्ज करें",
             next: "अगला कदम",
@@ -153,6 +301,132 @@ export const translations = {
             title: "आज ही अपना सर्वोत्तम मूल्य लॉक करें",
             desc: "इंतज़ार न करें। एलआईसी के भरोसे के साथ अपने परिवार के सपनों की रक्षा करें। अपनी डिजिटल यात्रा अभी शुरू करें।",
             btn: "अभी सुरक्षित हों"
+        },
+        personalizedHome: {
+            profile: "प्रोफ़ाइल:",
+            focused: "पर ध्यान केंद्रित",
+            welcome: "वापसी पर स्वागत है! यहाँ आपका व्यक्तिगत एलआईसी डैशबोर्ड है।",
+            basedOn: "आपकी प्राथमिकता के आधार पर",
+            curated: "हमने आपके लिए इन शीर्ष 3 योजनाओं को चुना है।",
+            changeGoals: "लक्षय बदलें",
+            maturity: "संभावित परिपक्वता",
+            premium: "मासिक प्रीमियम",
+            viewDetails: "योजना विवरण देखें",
+            calculatorTitle: "कैलकुलेटर",
+            calculatorDesc: "बिल्कुल सही अनुमान लगाएं कि आपको अपने लक्ष्य तक पहुंचने के लिए कितनी बचत करने की आवश्यकता है।",
+            roadmapTitle: "पॉलिसी रोडमैप",
+            roadmapDesc: "देखें कि आपकी योजना अगले 20 वर्षों में आपके परिवार की रक्षा कैसे करेगी।",
+            calculateNow: "अब गणना करें",
+            viewRoadmap: "रोडमैप देखें"
+        },
+        dashboard: {
+            welcome: "नमस्ते",
+            activePolicies: "सक्रिय पॉलिसियां",
+            totalPremium: "कुल मासिक प्रीमियम",
+            nextDue: "अगली देय तिथि",
+            statements: "विवरण देखें",
+            policyDetails: "पॉलिसी विवरण",
+            policyId: "पॉलिसी आईडी",
+            status: "स्थिति",
+            sumAssured: "बीमा राशि",
+            dueDate: "देय तिथि",
+            active: "सक्रिय",
+            payNow: "अब भुगतान करें",
+            recommendations: "आपके लिए अनुशंसित",
+            quickServices: "त्वरित सेवाएं",
+            premiumCalendar: "प्रीमियम कैलेंडर",
+            loanFacility: "ऋण सुविधा",
+            editProfile: "प्रोफ़ाइल संपादित करें",
+            helpCenter: "सहायता केंद्र"
+        },
+        allPlans: {
+            heroTitle: "एलआईसी बीमा योजनाएं",
+            heroSubtitle: "हर उस चीज़ के लिए व्यापक सुरक्षा जो मायने रखती है",
+            searchGoalLabel: "मैं चाहता हूँ",
+            searchProfileLabel: "मैं हूँ",
+            continueBtn: "जारी रखें",
+            buyOnline: "ऑनलाइन खरीदें",
+            viewDetails: "विवरण देखें",
+            comparePlans: "योजनाओं की तुलना करें",
+            compareActive: "चयनित",
+            compareNow: "अभी तुलना करें",
+            cancel: "रद्द करें",
+            backToOverview: "अवलोकन पर वापस जाएं",
+            recommendedTitle: "आपके लिए अनुशंसित योजनाएं",
+            basedOn: "आपकी रुचि के आधार पर",
+            categories: {
+                protect: "मेरे परिवार की रक्षा करें",
+                wealth: "धन सृजन",
+                children: "बच्चों के भविष्य की योजना",
+                retirement: "सेवानिवृत्ति योजना"
+            },
+            goals: {
+                protect: "मेरे परिवार की रक्षा करें",
+                wealth: "धन सृजन",
+                children: "बच्चों के भविष्य के लिए योजनाएं",
+                retirement: "मेरी सेवानिवृत्ति के लिए योजना"
+            },
+            profiles: {
+                prospective: "भावी पॉलिसी धारक",
+                existing: "मौजूदा पॉलिसी धारक",
+                nri: "एक एनआरआई",
+                agent: "एक एजेंट",
+                employee: "कर्मचारी",
+                retired: "सेवानिवृत्त कर्मचारी"
+            },
+            tools: {
+                title: "आपको कितनी आवश्यकता है?",
+                subtitle: "अपने प्रीमियम और कवरेज की गणना करें",
+                coverage: {
+                    title: "कवरेज कैलकुलेटर",
+                    desc: "अपने परिवार के लिए आवश्यक कवरेज की गणना करें।",
+                    btn: "कवरेज का अनुमान लगाएं"
+                },
+                premium: {
+                    title: "प्रीमियम कैलकुलेटर",
+                    desc: "अपनी चुनी हुई योजना के लिए प्रीमियम की गणना करें।",
+                    btn: "प्रीमियम की गणना करें"
+                }
+            }
+        },
+        onboarding: {
+            title1: "आपका प्राथमिक जीवन लक्ष्य क्या है?",
+            subtitle1: "हम आपकी प्राथमिकताओं के आधार पर आपके अनुभव को व्यक्तिगत बनाएंगे।",
+            protect: "परिवार की सुरक्षा",
+            retirement: "शांतिपूर्ण सेवानिवृत्ति",
+            education: "बच्चे का भविष्य",
+            wealth: "धन सृजन",
+            title2: "बहुत अच्छा। आपकी उम्र क्या है?",
+            subtitle2: "उम्र हमें आपके लिए सबसे सटीक लाभों की गणना करने में मदद करती है।",
+            agePlaceholder: "उम्र दर्ज करें",
+            continue: "जारी रखें",
+            title3: "अंत में, आपकी प्राथमिकता क्या है?",
+            subtitle3: "चुनें कि आप बीमा योजना में सबसे अधिक क्या महत्व देते हैं।",
+            returns: "अधिक रिटर्न",
+            security: "अधिकतम सुरक्षा",
+            back: "पीछे"
+        },
+        auth: {
+            loginTitle: "वापसी पर स्वागत है",
+            loginSubtitle: "अपने एलआईसी डिजिटल खाते तक सुरक्षित रूप से पहुंचें",
+            username: "उपयोगकर्ता नाम",
+            userPlaceholder: "अपना उपयोगकर्ता नाम दर्ज करें",
+            password: "पासवर्ड",
+            passPlaceholder: "अपना पासवर्ड दर्ज करें",
+            loginBtn: "लॉगिन",
+            forgotPass: "पासवर्ड भूल गए?",
+            noAccount: "खाता नहीं है?",
+            registerNow: "अभी पंजीकरण करें",
+            signupTitle: "खाता बनाएं",
+            signupSubtitle: "एलआईसी डिजिटल द्वारा सुरक्षित लाखों परिवारों से जुड़ें",
+            fullName: "पूरा नाम",
+            email: "ईमेल पता",
+            mobile: "मोबाइल नंबर",
+            confirm: "पुष्टि करें",
+            createBtn: "मेरा खाता बनाएं",
+            hasAccount: "पहले से ही एक खाता है?",
+            loginNow: "अब लॉगिन करें"
         }
     }
+
 };

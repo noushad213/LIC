@@ -17,6 +17,8 @@ import AllPlansPage from './components/AllPlansPage'
 import UserDashboard from './components/UserDashboard'
 import CallbackPage from './components/CallbackPage'
 import PayDirectPage from './components/PayDirectPage'
+import Notification from './components/Notification'
+
 
 function App() {
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -30,6 +32,12 @@ function App() {
   const [showPayDirect, setShowPayDirect] = useState(false);
   const [initialFilters, setInitialFilters] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [notification, setNotification] = useState(null);
+
+  const notify = (message, type = 'info') => {
+    setNotification({ message, type });
+  };
+
 
   const t = translations[lang] || translations.EN;
 
@@ -87,24 +95,34 @@ function App() {
         userData={userData}
         onBackToHome={() => setShowAllPlans(false)}
         isViewingAllPlans={showAllPlans}
+        notify={notify}
       />
+
       <main>
         {showPayDirect ? (
-          <PayDirectPage onBack={() => setShowPayDirect(false)} />
+          <PayDirectPage onBack={() => setShowPayDirect(false)} notify={notify} />
         ) : showCallback ? (
-          <CallbackPage onBack={() => setShowCallback(false)} />
+          <CallbackPage onBack={() => setShowCallback(false)} notify={notify} />
         ) : isLoggedIn ? (
+
           <UserDashboard 
             user={userData} 
             onFindPlans={() => handleShowAllPlans()} 
             onRequestCallback={() => setShowCallback(true)}
+            notify={notify}
+            translations={t}
           />
+
+
         ) : showAllPlans ? (
           <AllPlansPage 
             isLoggedIn={isLoggedIn} 
             onLoginClick={() => setShowLogin(true)} 
             initialFilters={initialFilters}
             onRequestCallback={() => setShowCallback(true)}
+            notify={notify}
+            translations={t}
+            lang={lang}
           />
         ) : isPersonalized ? (
           <PersonalizedHome 
@@ -113,13 +131,16 @@ function App() {
             translations={t} 
             isLoggedIn={isLoggedIn}
             onLoginClick={() => setShowLogin(true)}
+            notify={notify}
           />
+
         ) : (
           <>
-            <Hero onStart={() => handleShowAllPlans()} onPayDirect={() => setShowPayDirect(true)} translations={t.hero} />
+            <Hero onStart={() => handleShowAllPlans()} onPayDirect={() => setShowPayDirect(true)} translations={t.hero} notify={notify} />
             <Testimonials translations={t.testimonials} />
-            <FeaturesGrid onStart={scrollToPlanFinder} translations={t.features} />
-            <ComparisonTable translations={t.comparison} />
+            <FeaturesGrid onStart={scrollToPlanFinder} translations={t.features} notify={notify} />
+            <ComparisonTable translations={t.comparison} notify={notify} />
+
             <section className="final-cta-section">
                 <div className="container">
                     <div className="final-cta-banner">
@@ -139,14 +160,15 @@ function App() {
               onLoginClick={() => setShowLogin(true)} 
               isLoggedIn={isLoggedIn} 
               onRecommendationClick={(goal) => handleShowAllPlans({ goal })}
+              notify={notify}
             />
           </>
         )}
       </main>
       
-      <Footer translations={t.footer} />
+      <Footer translations={t.footer} notify={notify} />
 
-      {showOnboarding && <Onboarding onFinish={finishOnboarding} onClose={() => setShowOnboarding(false)} />}
+      {showOnboarding && <Onboarding onFinish={finishOnboarding} onClose={() => setShowOnboarding(false)} notify={notify} translations={t} />}
       {showLogin && (
         <LoginPage 
             onLogin={handleLoginSuccess} 
@@ -156,6 +178,7 @@ function App() {
                 setShowLogin(false);
                 setShowSignup(true);
             }}
+            notify={notify}
         />
       )}
       {showSignup && (
@@ -166,8 +189,18 @@ function App() {
                 setShowSignup(false);
                 setShowLogin(true);
             }}
+            notify={notify}
         />
       )}
+
+      {notification && (
+        <Notification 
+          message={notification.message} 
+          type={notification.type} 
+          onClose={() => setNotification(null)} 
+        />
+      )}
+
     </div>
   )
 }

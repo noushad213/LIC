@@ -2,9 +2,13 @@ import React, { useState } from 'react';
 import PlanDetailsModal from './PlanDetailsModal';
 import PlanComparisonModal from './PlanComparisonModal';
 
-const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallback }) => {
+const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallback, notify, translations, lang }) => {
+    const t = translations?.allPlans || {};
+
+
     const [selectedPlan, setSelectedPlan] = useState(null);
-    const [activeCategory, setActiveCategory] = useState('Protect my Family');
+    const [activeCategory, setActiveCategory] = useState(t.categories?.protect || 'Protect my Family');
+
     const [showResults, setShowResults] = useState(false);
     const [searchFilters, setSearchFilters] = useState({ goal: 'protect', profile: 'prospective' });
     const [compareMode, setCompareMode] = useState(false);
@@ -17,10 +21,14 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
             let mappedGoal = 'protect';
             const goalText = initialFilters.goal;
             if (goalText) {
-                if (goalText.includes('Family') || goalText.includes('परिवार')) mappedGoal = 'protect';
-                if (goalText.includes('Wealth') || goalText.includes('धन')) mappedGoal = 'wealth';
-                if (goalText.includes('Child') || goalText.includes('बच्चे')) mappedGoal = 'children';
-                if (goalText.includes('Retirement') || goalText.includes('सेवानिवृत्ति')) mappedGoal = 'retirement';
+                // Check English and Hindi goals from translations
+                const goalsEN = translations?.EN?.allPlans?.goals || {};
+                const goalsHI = translations?.HI?.allPlans?.goals || {};
+                
+                if (goalText === goalsEN.protect || goalText === goalsHI.protect) mappedGoal = 'protect';
+                if (goalText === goalsEN.wealth || goalText === goalsHI.wealth) mappedGoal = 'wealth';
+                if (goalText === goalsEN.children || goalText === goalsHI.children) mappedGoal = 'children';
+                if (goalText === goalsEN.retirement || goalText === goalsHI.retirement) mappedGoal = 'retirement';
             }
             
             setSearchFilters(prev => ({ ...prev, goal: mappedGoal }));
@@ -31,16 +39,18 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
             setShowResults(false);
             window.scrollTo({ top: 0 });
         }
-    }, [initialFilters]);
+    }, [initialFilters, translations]);
+
 
     const handleBuy = (plan) => {
         if (isLoggedIn) {
-            alert(`Purchase flow initiated for ${plan.title}`);
+            notify(`Purchase flow initiated for ${plan.title}`, 'success');
         } else {
             setSelectedPlan(null);
             onLoginClick();
         }
     };
+
 
     const toggleCompare = (plan) => {
         if (selectedComparePlans.find(p => p.title === plan.title)) {
@@ -48,16 +58,17 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         } else if (selectedComparePlans.length < 2) {
             setSelectedComparePlans([...selectedComparePlans, plan]);
         } else {
-            alert('You can compare a maximum of 2 plans.');
+            notify('You can compare a maximum of 2 plans.', 'warning');
         }
     };
+
 
     const allPlansData = [
         // Protect My Family
         { 
             title: 'New Tech Term', 
             tag: 'LIC\'s', 
-            category: 'Protect my Family',
+            catKey: 'protect',
             goals: ['protect'],
             profiles: ['prospective', 'existing', 'nri'],
             benefits: ['Choice between Level Sum Assured and Increasing Sum Assured', 'Flexible premium options (Single, Regular, Limited)'], 
@@ -67,7 +78,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Digi Term', 
             tag: 'LIC\'s', 
-            category: 'Protect my Family',
+            catKey: 'protect',
             goals: ['protect'],
             profiles: ['prospective', 'nri'],
             benefits: ['Flexibility to choose Level Sum Assured / Increasing Sum Assured', 'Benefit of Attractive High Sum Assured Rebate'], 
@@ -77,7 +88,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Jeevan Amar', 
             tag: 'LIC\'s', 
-            category: 'Protect my Family',
+            catKey: 'protect',
             goals: ['protect'],
             profiles: ['prospective', 'existing'],
             benefits: ['Two benefit options: Level Sum Assured and Increasing Sum Assured', 'Special rates for women'], 
@@ -88,7 +99,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Jeevan Utsav', 
             tag: 'LIC\'s', 
-            category: 'Wealth Creation',
+            catKey: 'wealth',
             goals: ['wealth', 'retirement'],
             profiles: ['existing', 'employee', 'retired'],
             benefits: ['Guaranteed annual payout of 10% of Sum Assured starts 3-6 years after premium term', 'Guaranteed Additions during premium payment term'], 
@@ -98,7 +109,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Bima Jyoti', 
             tag: 'LIC\'s', 
-            category: 'Wealth Creation',
+            catKey: 'wealth',
             goals: ['wealth'],
             profiles: ['prospective', 'existing'],
             benefits: ['Guaranteed Additions at the rate of Rs. 50 per thousand Basic Sum Assured', 'Flexible policy terms from 15 to 20 years'], 
@@ -109,7 +120,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Amritbal', 
             tag: 'LIC\'s', 
-            category: 'Children\'s Future Planning',
+            catKey: 'children',
             goals: ['children'],
             profiles: ['prospective', 'existing', 'nri'],
             benefits: ['Attractive guaranteed additions offered throughout the policy term', 'Maturity age options between 18-25 years'], 
@@ -119,7 +130,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Jeevan Tarun', 
             tag: 'LIC\'s', 
-            category: 'Children\'s Future Planning',
+            catKey: 'children',
             goals: ['children'],
             profiles: ['existing'],
             benefits: ['Flexible Survival Benefit payment options', 'Participating plan with bonuses'], 
@@ -130,7 +141,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'Jeevan Akshay VII', 
             tag: 'LIC\'s', 
-            category: 'Retirement Planning',
+            catKey: 'retirement',
             goals: ['retirement'],
             profiles: ['prospective', 'existing', 'retired'],
             benefits: ['Immediate Annuity plan with 10 different options', 'Annuity rates are guaranteed at the inception'], 
@@ -140,7 +151,7 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
         { 
             title: 'New Pension Plus', 
             tag: 'LIC\'s', 
-            category: 'Retirement Planning',
+            catKey: 'retirement',
             goals: ['retirement'],
             profiles: ['prospective', 'nri', 'employee'],
             benefits: ['Unit Linked Pension Plan', 'Guaranteed Additions as a percentage of annual premium'], 
@@ -151,7 +162,8 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
 
     const displayPlans = showResults 
         ? allPlansData.filter(p => p.goals.includes(searchFilters.goal) || p.profiles.includes(searchFilters.profile))
-        : allPlansData.filter(p => p.category === activeCategory);
+        : allPlansData.filter(p => t.categories?.[p.catKey] === activeCategory);
+
 
     return (
         <div className="all-plans-page high-fidelity">
@@ -160,31 +172,31 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                 <div className="container hifi-container search-flex">
                     <div className="search-inputs stretched">
                         <div className="hifi-search-group">
-                            <label>I want to</label>
+                            <label>{t.searchGoalLabel}</label>
                             <select 
                                 value={searchFilters.goal} 
                                 onChange={(e) => setSearchFilters({...searchFilters, goal: e.target.value})}
                             >
                                 <option value="">Select</option>
-                                <option value="protect">Protect my family</option>
-                                <option value="wealth">Create wealth</option>
-                                <option value="children">Plans for Children's future</option>
-                                <option value="retirement">Plan for my retirement</option>
+                                <option value="protect">{t.goals.protect}</option>
+                                <option value="wealth">{t.goals.wealth}</option>
+                                <option value="children">{t.goals.children}</option>
+                                <option value="retirement">{t.goals.retirement}</option>
                             </select>
                         </div>
                         <div className="hifi-search-group">
-                            <label>I am</label>
+                            <label>{t.searchProfileLabel}</label>
                             <select 
                                 value={searchFilters.profile} 
                                 onChange={(e) => setSearchFilters({...searchFilters, profile: e.target.value})}
                             >
                                 <option value="">Select</option>
-                                <option value="prospective">Prospective Policy Holder</option>
-                                <option value="existing">Existing Policy Holder</option>
-                                <option value="nri">An NRI</option>
-                                <option value="agent">An agent</option>
-                                <option value="employee">Employee</option>
-                                <option value="retired">Retired employee</option>
+                                <option value="prospective">{t.profiles.prospective}</option>
+                                <option value="existing">{t.profiles.existing}</option>
+                                <option value="nri">{t.profiles.nri}</option>
+                                <option value="agent">{t.profiles.agent}</option>
+                                <option value="employee">{t.profiles.employee}</option>
+                                <option value="retired">{t.profiles.retired}</option>
                             </select>
                         </div>
                         <button 
@@ -194,13 +206,15 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                                     setShowResults(true);
                                     window.scrollTo({ top: 400, behavior: 'smooth' });
                                 } else {
-                                    alert('Please select a goal or profile to continue.');
+                                    notify('Please select a goal or profile to continue.', 'warning');
                                 }
+
                             }}
                         >
-                            Continue &rarr;
+                            {t.continueBtn} &rarr;
                         </button>
                     </div>
+
                 </div>
             </div>
 
@@ -216,16 +230,18 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                                     <h2>Bima Sakhi</h2>
                                     <p>Empowering her dreams with financial independence & security.</p>
                                     <ul className="promo-features-lite">
-                                        <li onClick={() => alert('Our Simplified Process guides you through a 3-step digital journey without any physical paperwork.')}>Simplified Process</li>
-                                        <li onClick={() => alert('Exclusive Benefits for Bima Sakhi include a 10% lower premium for women and higher sum assured rebates.')}>Exclusive Benefits</li>
+                                        <li onClick={() => notify('Our Simplified Process guides you through a 3-step digital journey without any physical paperwork.', 'info')}>Simplified Process</li>
+                                        <li onClick={() => notify('Exclusive Benefits for Bima Sakhi include a 10% lower premium for women and higher sum assured rebates.', 'info')}>Exclusive Benefits</li>
                                     </ul>
+
                                 </div>
                             </div>
                             <div className="hero-hifi-sidebar">
                                 <div className="cta-box-apply">
                                     <span className="cta-label">CLICK HERE TO APPLY</span>
-                                    <button className="btn btn--primary">Apply Now</button>
+                                    <button className="btn btn--primary" onClick={() => notify('The application flow for Bima Sakhi is coming soon!', 'coming-soon')}>Apply Now</button>
                                 </div>
+
                             </div>
                         </div>
                     </div>
@@ -237,9 +253,9 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                 <div className="container hifi-container">
                     {showResults ? (
                         <div className="section-header-lite results-header">
-                            <button className="btn-back-link" onClick={() => setShowResults(false)}>← Back to Overview</button>
-                            <h2>Recommended Plans for You</h2>
-                            <p>Based on your interest in <strong>{searchFilters.goal || 'Insurance'}</strong></p>
+                            <button className="btn-back-link" onClick={() => setShowResults(false)}>← {t.backToOverview}</button>
+                            <h2>{t.recommendedTitle}</h2>
+                            <p>{t.basedOn} <strong>{searchFilters.goal ? t.goals[searchFilters.goal] : 'Insurance'}</strong></p>
                         </div>
                     ) : (
                         <div className="section-header-lite">
@@ -248,38 +264,40 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                         </div>
                     )}
 
+
                     <div className="tailored-layout">
                         <div className="tailored-main">
                             {!showResults && (
                                 <div className="category-pills-bar">
                                     <div className="category-pills">
-                                        {['Protect my Family', 'Wealth Creation', 'Children\'s Future Planning', 'Retirement Planning'].map(p => (
+                                        {['protect', 'wealth', 'children', 'retirement'].map(p => (
                                             <button 
                                                 key={p} 
-                                                className={`pill ${activeCategory === p ? 'active' : ''}`}
-                                                onClick={() => setActiveCategory(p)}
+                                                className={`pill ${activeCategory === t.categories[p] ? 'active' : ''}`}
+                                                onClick={() => setActiveCategory(t.categories[p])}
                                             >
-                                                {p}
+                                                {t.categories[p]}
                                             </button>
                                         ))}
                                     </div>
                                     <div className="compare-plans-cta">
                                         {compareMode ? (
                                             <div className="compare-active-actions">
-                                                <span className="compare-count">{selectedComparePlans.length}/2 Selected</span>
+                                                <span className="compare-count">{selectedComparePlans.length}/2 {t.compareActive}</span>
                                                 {selectedComparePlans.length === 2 && (
-                                                    <button className="btn btn--secondary btn--slim" onClick={() => setShowComparison(true)}>Compare Now</button>
+                                                    <button className="btn btn--secondary btn--slim" onClick={() => setShowComparison(true)}>{t.compareNow}</button>
                                                 )}
-                                                <button className="btn-cancel-compare" onClick={() => { setCompareMode(false); setSelectedComparePlans([]); }}>Cancel</button>
+                                                <button className="btn-cancel-compare" onClick={() => { setCompareMode(false); setSelectedComparePlans([]); }}>{t.cancel}</button>
                                             </div>
                                         ) : (
                                             <button className="btn btn--secondary btn--compare" onClick={() => setCompareMode(true)}>
-                                                Compare Plans
+                                                {t.comparePlans}
                                             </button>
                                         )}
                                     </div>
                                 </div>
                             )}
+
 
                             <div className={`tailored-grid ${compareMode ? 'compare-mode-grid' : ''}`}>
                                 {displayPlans.map((plan, idx) => {
@@ -306,12 +324,13 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                                                 ) : (
                                                     <>
                                                         <button className="btn-view-details" onClick={() => setSelectedPlan(plan)}>
-                                                            View Details
+                                                            {t.viewDetails}
                                                         </button>
                                                         <button className="btn-buy-online-hifi" onClick={() => handleBuy(plan)}>
-                                                            Buy Online &rarr;
+                                                            {t.buyOnline} &rarr;
                                                         </button>
                                                     </>
+
                                                 )}
                                             </div>
                                         </div>
@@ -371,10 +390,11 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                                         <h3>Other Online Services</h3>
                                         <div className="services-list">
                                             {['Retired Employees Portal', 'Agent\'s Helpline', 'Merchant Portal', 'Agency Portal', 'Online Agent Mock Test'].map((s, i) => (
-                                                <a href="#" key={i} className="service-item" onClick={(e) => { e.preventDefault(); alert(`Redirecting to ${s}...`); }}>{s}</a>
+                                                <a href="#" key={i} className="service-item" onClick={(e) => { e.preventDefault(); notify(`Redirecting to ${s}...`, 'info'); }}>{s}</a>
                                             ))}
                                             <button className="btn--buy-online-badge" onClick={() => setShowResults(true)}>BUY ONLINE</button>
                                         </div>
+
                                     </div>
                             </div>
                         </div>
@@ -402,24 +422,26 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                     {/* 6. Tools Section */}
                     <section className="tools-section-hifi">
                         <div className="container hifi-container">
-                            <h2>How much you need?</h2>
-                            <p>Calculate your premium and coverage</p>
+                            <h2>{t.tools.title}</h2>
+                            <p>{t.tools.subtitle}</p>
                             <div className="tools-grid-hifi">
                                 <div className="tool-card-hifi">
                                     <span className="tool-icon">📈</span>
-                                    <h4>Coverage Calculator</h4>
-                                    <p>Calculate coverage needed for your family.</p>
-                                    <button className="btn-text">Estimate Coverage &rarr;</button>
+                                    <h4>{t.tools.coverage.title}</h4>
+                                    <p>{t.tools.coverage.desc}</p>
+                                    <button className="btn-tool" onClick={() => notify('The Coverage Calculator is coming soon!', 'coming-soon')}>{t.tools.coverage.btn} &rarr;</button>
                                 </div>
                                 <div className="tool-card-hifi">
                                     <span className="tool-icon">🧮</span>
-                                    <h4>Premium Calculator</h4>
-                                    <p>Calculate premium for your chosen plan.</p>
-                                    <button className="btn-text">Calculate Premium &rarr;</button>
+                                    <h4>{t.tools.premium.title}</h4>
+                                    <p>{t.tools.premium.desc}</p>
+                                    <button className="btn-tool" onClick={() => notify('The Premium Calculator is coming soon!', 'coming-soon')}>{t.tools.premium.btn} &rarr;</button>
                                 </div>
+
                             </div>
                         </div>
                     </section>
+
 
                     {/* 7. App Section */}
                     <section className="app-download-section">
@@ -452,8 +474,10 @@ const AllPlansPage = ({ isLoggedIn, onLoginClick, initialFilters, onRequestCallb
                 <PlanComparisonModal 
                     plans={selectedComparePlans} 
                     onClose={() => setShowComparison(false)} 
+                    notify={notify}
                 />
             )}
+
         </div>
     );
 };

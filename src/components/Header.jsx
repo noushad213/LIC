@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { translations } from '../translations';
 
-const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout, userData, onBackToHome, isViewingAllPlans }) => {
+const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout, userData, onBackToHome, isViewingAllPlans, notify }) => {
+
     const [isSearchActive, setSearchActive] = useState(false);
     const [activeMegaMenu, setActiveMegaMenu] = useState(null);
     const [isLangMenuOpen, setLangMenuOpen] = useState(false);
@@ -57,9 +58,10 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
                             {isViewingAllPlans && (
                                 <button onClick={onBackToHome} className="btn-back-nav">
                                     <span className="back-arrow">&larr;</span>
-                                    <span className="back-text">BACK TO HOME</span>
+                                    <span className="back-text">{t.allPlans?.backToOverview || 'BACK TO HOME'}</span>
                                 </button>
                             )}
+
                             {!isViewingAllPlans && (
                                 <a href="/" className="logo">
                                     <img src="/logo.svg" alt="LIC Logo" />
@@ -72,21 +74,32 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
                         <ul>
                             <li className="nav-item has-mega-menu simple-list-wrapper">
                                 <a href="#about" onClick={(e) => handleMegaMenuToggle('about', e)}>
-                                    About Us <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                    {t.nav.about} <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                                 </a>
+
                                 <div className={`mega-menu ${activeMegaMenu === 'about' ? 'active' : ''}`}>
                                     <div className="mega-menu-content simple-list">
                                         <div className="mega-column">
-                                            <a href="#" className="mega-item">History</a>
-                                            <a href="#" className="mega-item">Objectives Of LIC</a>
-                                            <a href="#" className="mega-item">Mission/Vision</a>
-                                            <a href="#" className="mega-item">Who's who</a>
-                                            <a href="#" className="mega-item">Operations</a>
-                                            <a href="#" className="mega-item">Know About Your Life Insurance</a>
-                                            <a href="#" className="mega-item">Help us to serve you better</a>
-                                            <a href="#" className="mega-item">Information Technology and LIC</a>
-                                            <a href="#" className="mega-item">Awards</a>
-                                            <a href="#" className="mega-item">Archive Awards and Achievements</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+History</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Objectives Of LIC</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Mission/Vision</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Who's who</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Operations</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Know About Your Life Insurance</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Help us to serve you better</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Information Technology and LIC</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Awards</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Archive Awards and Achievements</a>
                                         </div>
                                     </div>
                                 </div>
@@ -94,16 +107,22 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
 
                             <li className="nav-item has-mega-menu simple-list-wrapper">
                                 <a href="#products" onClick={(e) => handleMegaMenuToggle('products', e)}>
-                                    Products <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                    {t.nav.products} <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                                 </a>
+
                                 <div className={`mega-menu ${activeMegaMenu === 'products' ? 'active' : ''}`}>
                                     <div className="mega-menu-content simple-list">
                                         <div className="mega-column">
-                                            <a href="#" className="mega-item">Insurance Plans</a>
-                                            <a href="#" className="mega-item">Pension Plans</a>
-                                            <a href="#" className="mega-item">Unit Linked Plans</a>
-                                            <a href="#" className="mega-item">Micro Insurance Plans</a>
-                                            <a href="#" className="mega-item">Withdrawn Plans</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Insurance Plans</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Pension Plans</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Unit Linked Plans</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Micro Insurance Plans</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Withdrawn Plans</a>
                                         </div>
                                     </div>
                                 </div>
@@ -116,12 +135,18 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
                                 <div className={`mega-menu ${activeMegaMenu === 'group' ? 'active' : ''}`}>
                                     <div className="mega-menu-content simple-list">
                                         <div className="mega-column">
-                                            <a href="#" className="mega-item">Contact for Group Insurance Scheme</a>
-                                            <a href="#" className="mega-item">Group Customer/ Annuitant Login</a>
-                                            <a href="#" className="mega-item">87A Declaration for Group Annuity</a>
-                                            <a href="#" className="mega-item">Pension & Group Schemes New Product</a>
-                                            <a href="#" className="mega-item">Pension & Group Schemes Withdrawn Products</a>
-                                            <a href="#" className="mega-item">Gratuity Plus NAV</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Contact for Group Insurance Scheme</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Group Customer/ Annuitant Login</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+87A Declaration for Group Annuity</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Pension & Group Schemes New Product</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Pension & Group Schemes Withdrawn Products</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Gratuity Plus NAV</a>
                                         </div>
                                     </div>
                                 </div>
@@ -134,33 +159,72 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
                                 <div className={`mega-menu ${activeMegaMenu === 'services' ? 'active' : ''}`}>
                                     <div className="mega-menu-content simple-list">
                                         <div className="mega-column">
-                                            <a href="#" className="mega-item">Customers Corner</a>
-                                            <a href="#" className="mega-item">Claims settlement requirements</a>
-                                            <a href="#" className="mega-item">Premium Payment</a>
-                                            <a href="#" className="mega-item">Spurious Calls</a>
-                                            <a href="#" className="mega-item">Update Your Contact details – Offline</a>
-                                            <a href="#" className="mega-item">Unclaimed Amounts of Policyholders</a>
-                                            <a href="#" className="mega-item">Satarkata Shikayat Dwar</a>
-                                            <a href="#" className="mega-item">Policy Status</a>
-                                            <a href="#" className="mega-item">Insurance Selector</a>
-                                            <a href="#" className="mega-item">Policy Guidelines & Helpline</a>
-                                            <a href="#" className="mega-item">Tax Benefit</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Customers Corner</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Claims settlement requirements</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Premium Payment</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Spurious Calls</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Update Your Contact details – Offline</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Unclaimed Amounts of Policyholders</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Satarkata Shikayat Dwar</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Policy Status</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Insurance Selector</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Policy Guidelines & Helpline</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Tax Benefit</a>
                                         </div>
                                     </div>
                                 </div>
                             </li>
 
                             <li className="nav-item has-mega-menu simple-list-wrapper">
-                                <a href="#contact" onClick={(e) => handleMegaMenuToggle('contact', e)}>
-                                    Contact Us <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                <a href="#more" onClick={(e) => handleMegaMenuToggle('more', e)}>
+                                    {t.nav.more} <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                                 </a>
+                                <div className={`mega-menu ${activeMegaMenu === 'more' ? 'active' : ''}`}>
+                                    <div className="mega-menu-content simple-list">
+                                        <div className="mega-column">
+                                            <a href="#nri" className="mega-item" onClick={(e) => { e.preventDefault(); notify('NRI Services section is coming soon!', 'info'); }}>
+                                                {t.nav.nri}
+                                            </a>
+                                            <a href="#investors" className="mega-item" onClick={(e) => { e.preventDefault(); notify('Investor Relations portal is coming soon!', 'info'); }}>
+                                                {t.nav.investors}
+                                            </a>
+                                            <a href="#nps" className="mega-item" onClick={(e) => { e.preventDefault(); notify('National Pension System (NPS) info is coming soon!', 'info'); }}>
+                                                {t.nav.nps}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li className="nav-item has-mega-menu simple-list-wrapper">
+
+                                <a href="#contact" onClick={(e) => handleMegaMenuToggle('contact', e)}>
+                                    {t.nav.contact} <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                </a>
+
+
                                 <div className={`mega-menu ${activeMegaMenu === 'contact' ? 'active' : ''}`}>
                                     <div className="mega-menu-content simple-list">
                                         <div className="mega-column">
-                                            <a href="#" className="mega-item">Branch Locator</a>
-                                            <a href="#" className="mega-item">Call Center</a>
-                                            <a href="#" className="mega-item">Grievance Redressal</a>
-                                            <a href="#" className="mega-item">Feedback</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Branch Locator</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Call Center</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Grievance Redressal</a>
+                                            <a href="#" className="mega-item" onClick={(e) => { e.preventDefault(); notify('This feature is coming soon!', 'coming-soon'); }}>
+Feedback</a>
                                         </div>
                                     </div>
                                 </div>
@@ -195,11 +259,13 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
                     <div className="main-actions">
                         <div className="search-bar-expanded" onClick={() => setSearchActive(true)}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                            <span>Search Plans...</span>
+                            <span>{t.nav.searchPlaceholder}</span>
                         </div>
+
                         <div style={{ display: 'flex', gap: '0.8rem' }}>
-                            <button className="btn btn--secondary btn--slim">{t.nav.payPremium}</button>
+                            <button className="btn btn--secondary btn--slim" onClick={() => notify('Redirecting to the Payment Gateway...', 'info')}>{t.nav.payPremium}</button>
                             {isLoggedIn ? (
+
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                                     <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--brand-blue)' }}>Hi, {userData?.name || 'User'}</span>
                                     <button className="btn btn--outline btn--slim" onClick={onLogout}>Logout</button>
@@ -215,10 +281,11 @@ const Header = ({ currentLang, onLangChange, onLoginClick, isLoggedIn, onLogout,
             {/* Search Overlay */}
             <div className={`search-overlay ${isSearchActive ? 'active' : ''}`}>
                 <div className="search-container">
-                    <input type="text" placeholder="Search LIC..." id="global-search-input" />
+                    <input type="text" placeholder={t.nav.searchPlaceholder} id="global-search-input" />
                     <button className="search-close" onClick={() => setSearchActive(false)}>&times;</button>
                 </div>
             </div>
+
         </header>
     );
 };
