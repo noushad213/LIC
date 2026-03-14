@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <rect width="400" height="100" fill="none"/>
+  <circle cx="50" cy="50" r="40" fill="#004c8f"/>
+  <path d="M50 20 L50 80 M20 50 L80 50" stroke="#ffcc00" stroke-width="8"/>
+  <circle cx="50" cy="50" r="15" fill="white"/>
+  <text x="100" y="65" font-family="Arial, sans-serif" font-weight="900" font-size="48" fill="#004c8f">LIC</text>
+  <text x="100" y="85" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#ffcc00" letter-spacing="1">भारतीय जीवन बीमा निगम</text>
+</svg>

@@ -1,0 +1,55 @@
+PRD: LIC Landing Page Redesign (Designer's Edition)
+
+Goal: Create a high-conversion, accessible, and modern insurance portal that balances "Legacy Trust" with "Fintech Simplicity."
+1. The Information Architecture (To-Do List)
+
+    [ ] The Navigation Audit: Replace the 4-layer header with a single Universal Header.
+
+        Primary Links: Products, Claims, Support, About Us.
+
+        Utility Links: Language, Login (Customer/Agent), Search.
+
+    [ ] Contextual Language Switcher: No more pop-ups. Use a clean toggle in the top-right that remembers the user's choice via cookies.
+
+    [ ] Global Search: A large, centered "How can we help you today?" search bar that uses predictive text for common tasks (e.g., "Pay," "Receipt," "Plan").
+
+2. Above the Fold (Hero Section)
+
+    [ ] The "Quick Action" Cluster: Design a 3-column card layout for the most frequent tasks to reduce "Time to Value":
+
+        Card A: Direct Pay (No login required).
+
+        Card B: Policy Status (Quick lookup).
+
+        Card C: Download Center (Receipts/Forms).
+
+    [ ] Value Proposition: A single, high-quality hero image (representing Indian families/security) with a clear H1: "Securing Dreams for 69 Years."
+
+    [ ] Primary CTA: A "View All Plans" button in a high-contrast brand color (LIC Yellow).
+
+3. Use Case Deep Dive: The "Guest" Journey
+
+    The Persona: Someone who heard about "Jeevan Anand" but doesn't know what it is.
+
+    The Path: 1.  Landing: Sees a clean page; scrolls to "Browse by Category."
+    2.  Interaction: Clicks the "Life Insurance" card (using a shield icon).
+    3.  Discovery: Enters a Plan Comparison tool where they can toggle between "Endowment" and "Whole Life" without reading 20-page PDFs.
+    4.  Conversion: Clicks "Get a Quote" or "Locate an Agent."
+
+4. Visual Design System & Accessibility
+
+    [ ] Typography: Use a clean, modern Sans-Serif (like Inter or Roboto) with a minimum body size of 16px.
+
+    [ ] Color Palette: Retain the Blue and Yellow but move to a 60-30-10 rule. 60% White/Neutral, 30% Trust Blue, 10% Action Yellow.
+
+    [ ] Micro-interactions: Add hover states to cards and loading skeletons for the "Quick Pay" validation to manage user expectations.
+
+    [ ] WCAG Compliance: Ensure all text passes the AA contrast ratio. Use icons + labels for navigation to help users with color blindness.
+
+5. Task List for Your First Prototype
+
+    Wireframe the Header: Focus on removing 70% of the current links.
+
+    Design the "Quick Pay" Modal: How do we make entering a 9-digit policy number feel easy on a mobile phone?
+
+    The "Plan Finder" Widget: Create a 3-step wizard (Goal -> Age -> Budget) that recommends a policy.
